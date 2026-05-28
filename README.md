@@ -44,7 +44,6 @@
 - [Deployment](#-deployment)
 - [Demo Credentials](#-demo-credentials)
 - [Test Patients](#-test-patients)
-- [Screenshots](#-screenshots)
 - [Contributing](#-contributing)
 
 ---
