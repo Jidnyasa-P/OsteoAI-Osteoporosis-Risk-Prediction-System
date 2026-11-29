@@ -329,6 +329,55 @@ App: [http://localhost:3000](http://localhost:3000)
 
 ---
 
+## Run with Docker 
+The repository includes a Docker setup for the existing React + Vite frontend. It builds the app from `frontend/`, serves the production files with Nginx, and publishes the app on port `3000`.
+
+### Requirements
+
+- Docker Desktop (or Docker Engine with the Compose plugin)
+- Internet access for the initial image and npm dependency downloads
+
+### Start the app
+
+From the repository root, run:
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3000**.
+
+To stop the app, press `Ctrl+C`, then run:
+
+```bash
+docker compose down
+```
+
+### Backend connection
+
+By default, the frontend connects to the existing OsteoAI API at:
+
+`https://osteoai-backend.onrender.com`
+
+No API key or local `.env` file is required to build and open the main frontend screen. The first request to the hosted backend may take longer if its free hosting service has been idle.
+
+To use another API URL, create a `.env` file in the repository root based on `.env.example`, set `VITE_API_URL`, and rebuild:
+
+```bash
+docker compose up --build
+```
+
+`VITE_API_URL` is a frontend build-time setting. Rebuild the image after changing it.
+
+### What this Docker setup includes
+
+- Multi-stage frontend build using Node.js and the existing `frontend/package.json` scripts.
+- Nginx static hosting on container port `80`, mapped to host port `3000`.
+- React Router fallback so refreshing a frontend route serves `index.html`.
+- No changes to the existing `frontend/` or `backend/` source files.
+
+---
+
 ## 🚀 Deployment
 
 This app is deployed across three free platforms:
