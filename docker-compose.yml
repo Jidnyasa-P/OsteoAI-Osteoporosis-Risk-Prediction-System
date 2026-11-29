@@ -1,0 +1,11 @@
+services:
+  osteoai-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://osteoai-backend.onrender.com}
+    container_name: osteoai-web
+    ports:
+      - "3000:80"
+    restart: unless-stopped
